@@ -10,6 +10,7 @@ import '../../data/profile_repository.dart';
 import '../../logic/member_cart_cubit.dart';
 import '../../data/member_self_repository.dart';
 import '../../logic/product_cubit.dart';
+import '../../logic/member_packages_cubit.dart';
 
 class MainShellPage extends StatefulWidget {
   const MainShellPage({super.key});
@@ -17,8 +18,49 @@ class MainShellPage extends StatefulWidget {
   State<MainShellPage> createState() => _MainShellPageState();
 }
 
-class _MainShellPageState extends State<MainShellPage> {
+class _MainShellPageState extends State<MainShellPage> with WidgetsBindingObserver {
   int _index = 0;
+  final Map<int, GlobalKey> _pageKeys = {
+    0: GlobalKey(),
+    1: GlobalKey(),
+    2: GlobalKey(),
+    3: GlobalKey(),
+    4: GlobalKey(),
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    // Refresh packages when app comes to foreground (e.g., after payment)
+    if (state == AppLifecycleState.resumed && _index == 2) {
+      _refreshMemberPackages();
+    }
+  }
+
+  void _refreshMemberPackages() {
+    try {
+      // Try to find and refresh MemberPackagesCubit
+      final contextForRefresh = _pageKeys[2]?.currentContext;
+      if (contextForRefresh != null) {
+        contextForRefresh.read<MemberPackagesCubit>().load();
+      }
+    } catch (e) {
+      // Ignore if cubit not found
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -31,12 +73,27 @@ class _MainShellPageState extends State<MainShellPage> {
         body: SafeArea(
           child: IndexedStack(
             index: _index,
-            children: const [
-              PackagesCatalogPage(),
-              ProductsCatalogPage(),
-              MemberPackagesPage(),
-              CartPage(),
-              MemberSelfPage(),
+            children: [
+              KeyedSubtree(
+                key: _pageKeys[0],
+                child: const PackagesCatalogPage(),
+              ),
+              KeyedSubtree(
+                key: _pageKeys[1],
+                child: const ProductsCatalogPage(),
+              ),
+              KeyedSubtree(
+                key: _pageKeys[2],
+                child: const MemberPackagesPage(),
+              ),
+              KeyedSubtree(
+                key: _pageKeys[3],
+                child: const CartPage(),
+              ),
+              KeyedSubtree(
+                key: _pageKeys[4],
+                child: const MemberSelfPage(),
+              ),
             ],
           ),
         ),
@@ -53,6 +110,10 @@ class _MainShellPageState extends State<MainShellPage> {
               } catch (_) {
                 // ProductCubit chưa được tạo, sẽ được tạo khi ProductsCatalogPage build
               }
+            }
+            // Refresh member packages khi chuyển sang tab "Gói của tôi"
+            if (i == 2) {
+              _refreshMemberPackages();
             }
           },
           height: 70,

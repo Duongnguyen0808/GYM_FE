@@ -9,7 +9,7 @@ import '../../utils/weekday_translator.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<MemberCartCubit, MemberCartState>(
@@ -20,7 +20,9 @@ class CartPage extends StatelessWidget {
               content: Text(state.error!),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           );
         }
@@ -30,7 +32,9 @@ class CartPage extends StatelessWidget {
               content: const Text('Thanh toán thành công'),
               backgroundColor: Colors.green,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           );
         }
@@ -43,7 +47,7 @@ class CartPage extends StatelessWidget {
       builder: (context, state) {
         final items = state.items;
         final totalPrice = state.totalPrice;
-        
+
         return Scaffold(
           body: Column(
             children: [
@@ -53,7 +57,9 @@ class CartPage extends StatelessWidget {
                     ? RefreshIndicator(
                         onRefresh: () async {
                           // Có thể thêm logic refresh nếu cần
-                          await Future.delayed(const Duration(milliseconds: 500));
+                          await Future.delayed(
+                            const Duration(milliseconds: 500),
+                          );
                         },
                         child: SingleChildScrollView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -63,20 +69,26 @@ class CartPage extends StatelessWidget {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.shopping_cart_outlined, size: 80, color: Colors.grey.shade400),
+                                  Icon(
+                                    Icons.shopping_cart_outlined,
+                                    size: 80,
+                                    color: Colors.grey.shade400,
+                                  ),
                                   const SizedBox(height: 16),
                                   Text(
                                     'Giỏ hàng trống',
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          color: Colors.grey.shade600,
-                                        ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge
+                                        ?.copyWith(color: Colors.grey.shade600),
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
                                     'Thêm sản phẩm hoặc gói tập vào giỏ hàng',
-                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                          color: Colors.grey.shade500,
-                                        ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(color: Colors.grey.shade500),
                                   ),
                                 ],
                               ),
@@ -87,13 +99,16 @@ class CartPage extends StatelessWidget {
                     : RefreshIndicator(
                         onRefresh: () async {
                           // Có thể thêm logic refresh nếu cần
-                          await Future.delayed(const Duration(milliseconds: 500));
+                          await Future.delayed(
+                            const Duration(milliseconds: 500),
+                          );
                         },
                         child: ListView.separated(
                           physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.all(16),
                           itemCount: items.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 12),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (context, i) {
                             final item = items[i];
                             return _buildCartItem(context, item, i);
@@ -101,7 +116,7 @@ class CartPage extends StatelessWidget {
                         ),
                       ),
               ),
-              
+
               // Total and checkout button
               if (items.isNotEmpty)
                 Container(
@@ -123,13 +138,13 @@ class CartPage extends StatelessWidget {
                         children: [
                           Text(
                             'Tổng cộng',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           Text(
                             '${NumberFormat('#,###').format(totalPrice.toInt())}\u00A0₫',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: Theme.of(context).colorScheme.primary,
                                 ),
@@ -145,7 +160,9 @@ class CartPage extends StatelessWidget {
                               ? null
                               : () => _showPaymentMethodDialog(context, state),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(context).colorScheme.primary,
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primary,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
@@ -198,11 +215,7 @@ class CartPage extends StatelessWidget {
         ),
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        child: const Icon(
-          Icons.delete,
-          color: Colors.white,
-          size: 32,
-        ),
+        child: const Icon(Icons.delete, color: Colors.white, size: 32),
       ),
       onDismissed: (direction) {
         context.read<MemberCartCubit>().removeAt(index);
@@ -211,7 +224,9 @@ class CartPage extends StatelessWidget {
             content: Text('Đã xóa "${item.name}" khỏi giỏ hàng'),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
             action: SnackBarAction(
               label: 'Hoàn tác',
               textColor: Colors.white,
@@ -276,7 +291,10 @@ class CartPage extends StatelessWidget {
                   children: [
                     // Type badge
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: item.type == CartItemType.package
                             ? Colors.blue.withValues(alpha: 0.1)
@@ -301,26 +319,33 @@ class CartPage extends StatelessWidget {
                     Text(
                       item.name,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                        fontWeight: FontWeight.bold,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     // TimeSlot and Weekdays for PT packages
-                    if (item.type == CartItemType.package && 
+                    if (item.type == CartItemType.package &&
                         item.package?.packageType == 'PT_SESSION') ...[
                       const SizedBox(height: 4),
                       // Hiển thị thứ trong tuần
-                      if (item.package?.allowedWeekdays != null && 
+                      if (item.package?.allowedWeekdays != null &&
                           item.package!.allowedWeekdays!.isNotEmpty) ...[
                         Row(
                           children: [
-                            Icon(Icons.event, size: 14, color: Colors.grey.shade600),
+                            Icon(
+                              Icons.event,
+                              size: 14,
+                              color: Colors.grey.shade600,
+                            ),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                WeekdayTranslator.translateWeekdaysToString(item.package!.allowedWeekdays),
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                WeekdayTranslator.translateWeekdaysToString(
+                                  item.package!.allowedWeekdays,
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
                                       color: Colors.grey.shade600,
                                       fontSize: 12,
                                     ),
@@ -334,11 +359,18 @@ class CartPage extends StatelessWidget {
                         const SizedBox(height: 2),
                         Row(
                           children: [
-                            Icon(Icons.access_time, size: 14, color: Colors.grey.shade600),
+                            Icon(
+                              Icons.access_time,
+                              size: 14,
+                              color: Colors.grey.shade600,
+                            ),
                             const SizedBox(width: 4),
                             Text(
-                              TimeSlotTranslator.translateTimeSlot(item.timeSlot),
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              TimeSlotTranslator.translateTimeSlot(
+                                item.timeSlot,
+                              ),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
                                     color: Colors.grey.shade600,
                                     fontSize: 12,
                                   ),
@@ -361,7 +393,8 @@ class CartPage extends StatelessWidget {
                               if (item.hasDiscount)
                                 Text(
                                   '${NumberFormat('#,###').format(item.originalPrice!.toInt())}\u00A0₫',
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
                                         decoration: TextDecoration.lineThrough,
                                         color: Colors.grey.shade500,
                                         fontSize: 12,
@@ -369,18 +402,22 @@ class CartPage extends StatelessWidget {
                                 ),
                               Text(
                                 '${NumberFormat('#,###').format(item.price.toInt())}\u00A0₫',
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: item.hasDiscount
                                           ? Theme.of(context).colorScheme.error
-                                          : Theme.of(context).colorScheme.primary,
+                                          : Theme.of(
+                                              context,
+                                            ).colorScheme.primary,
                                       fontSize: 16,
                                     ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 'Tổng: ${NumberFormat('#,###').format(item.totalPrice.toInt())}\u00A0₫',
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
                                       color: Colors.grey.shade600,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -394,12 +431,15 @@ class CartPage extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.remove_circle_outline, size: 24),
+                              icon: const Icon(
+                                Icons.remove_circle_outline,
+                                size: 24,
+                              ),
                               onPressed: () {
                                 context.read<MemberCartCubit>().updateQuantity(
-                                      index,
-                                      item.quantity - 1,
-                                    );
+                                  index,
+                                  item.quantity - 1,
+                                );
                               },
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(
@@ -408,7 +448,10 @@ class CartPage extends StatelessWidget {
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.grey.shade100,
                                 borderRadius: BorderRadius.circular(8),
@@ -422,12 +465,15 @@ class CartPage extends StatelessWidget {
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.add_circle_outline, size: 24),
+                              icon: const Icon(
+                                Icons.add_circle_outline,
+                                size: 24,
+                              ),
                               onPressed: () {
                                 context.read<MemberCartCubit>().updateQuantity(
-                                      index,
-                                      item.quantity + 1,
-                                    );
+                                  index,
+                                  item.quantity + 1,
+                                );
                               },
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(
@@ -452,7 +498,7 @@ class CartPage extends StatelessWidget {
   void _showPaymentMethodDialog(BuildContext context, MemberCartState state) {
     // Đọc cubit trước khi mở bottom sheet
     final cartCubit = context.read<MemberCartCubit>();
-    
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -469,9 +515,9 @@ class CartPage extends StatelessWidget {
           children: [
             Text(
               'Chọn phương thức thanh toán',
-              style: Theme.of(bottomSheetContext).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                bottomSheetContext,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
@@ -488,10 +534,7 @@ class CartPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.red.shade50,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: Colors.red.shade700,
-                    width: 2,
-                  ),
+                  border: Border.all(color: Colors.red.shade700, width: 2),
                 ),
                 child: Row(
                   children: [
@@ -503,16 +546,18 @@ class CartPage extends StatelessWidget {
                         children: [
                           Text(
                             'Thanh toán bằng VNPay',
-                            style: Theme.of(bottomSheetContext).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            style: Theme.of(bottomSheetContext)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Thanh toán trực tuyến qua VNPay',
-                            style: Theme.of(bottomSheetContext).textTheme.bodySmall?.copyWith(
-                                  color: Colors.grey.shade600,
-                                ),
+                            style: Theme.of(bottomSheetContext)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: Colors.grey.shade600),
                           ),
                         ],
                       ),
@@ -536,10 +581,7 @@ class CartPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.green.shade50,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: Colors.green.shade700,
-                    width: 2,
-                  ),
+                  border: Border.all(color: Colors.green.shade700, width: 2),
                 ),
                 child: Row(
                   children: [
@@ -551,16 +593,18 @@ class CartPage extends StatelessWidget {
                         children: [
                           Text(
                             'Thanh toán bằng tiền mặt',
-                            style: Theme.of(bottomSheetContext).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            style: Theme.of(bottomSheetContext)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Thanh toán trực tiếp tại phòng gym',
-                            style: Theme.of(bottomSheetContext).textTheme.bodySmall?.copyWith(
-                                  color: Colors.grey.shade600,
-                                ),
+                            style: Theme.of(bottomSheetContext)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: Colors.grey.shade600),
                           ),
                         ],
                       ),
@@ -616,10 +660,7 @@ class CartPage extends StatelessWidget {
         SnackBar(
           content: Text('Lỗi khi mở VNPay. Vui lòng copy URL và mở thủ công.'),
           duration: const Duration(seconds: 5),
-          action: SnackBarAction(
-            label: 'OK',
-            onPressed: () {},
-          ),
+          action: SnackBarAction(label: 'OK', onPressed: () {}),
         ),
       );
     }
